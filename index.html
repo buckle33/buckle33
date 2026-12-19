@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorrell Buckley — Developer &amp; Creative Portfolio</title>
+    <!-- Inter font for crisp Apple-style typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        appleBlue: '#2997ff',
+                        appleText: '#f5f5f7',
+                        appleMuted: '#86868b',
+                        surfaceDark: '#0a0a0a',
+                        surfaceCard: '#111113',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Apple-style cubic-bezier reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px) scale(0.98);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .reveal-delay-1 { transition-delay: 80ms; }
+        .reveal-delay-2 { transition-delay: 160ms; }
+        .reveal-delay-3 { transition-delay: 240ms; }
+
+        /* Frosted glass nav */
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+
+        /* Subtle card hover elevation */
+        .bento-card {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.45s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-black text-appleText font-sans antialiased selection:bg-appleBlue/30 selection:text-white overflow-x-hidden">
+
+    <!-- ============================================================
+         STICKY FROSTED-GLASS NAVIGATION BAR
+         Exact order: Coding, 3D Modelling, Video Editing, Graphic Design, Contact Me
+         ============================================================ -->
+    <header class="glass-nav fixed top-0 left-0 right-0 z-50 border-b border-white/10">
+        <!-- Subtle scroll progress line along the very top edge -->
+        <div class="absolute top-0 left-0 h-[2px] w-full bg-transparent">
+            <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-appleBlue via-sky-300 to-appleBlue transition-[width] duration-75"></div>
+        </div>
+
+        <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <a href="#" class="text-sm font-semibold tracking-tight text-appleText hover:text-white transition-colors">
+                Sorrell Buckley<span class="text-appleBlue">.</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden items-center gap-7 text-xs font-medium text-appleMuted md:flex">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#coding" class="hover:text-appleText transition-colors">Coding</a>
+                <a href="#3d-modelling" class="hover:text-appleText transition-colors">3D Modelling</a>
+                <a href="#video-editing" class="hover:text-appleText transition-colors">Video Editing</a>
+                <a href="#graphic-design" class="hover:text-appleText transition-colors">Graphic Design</a>
+                <a href="#aftermath" class="hover:text-white transition-colors">AFTERMATH PART 2</a>
+                <a href="#contact-me" class="rounded-full bg-appleBlue px-3.5 py-1.5 text-white hover:bg-blue-400 transition-colors">
+                    Contact Me
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="inline-flex items-center justify-center rounded-full p-2 text-appleMuted hover:bg-white/10 hover:text-white md:hidden">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <nav id="mobile-menu" class="hidden border-t border-white/10 bg-black/95 px-6 py-5 md:hidden">
+            <div class="flex flex-col space-y-4 text-sm font-medium text-appleMuted">
+                <a href="#coding" class="mobile-link hover:text-appleText">Coding</a>
+                <a href="#3d-modelling" class="mobile-link hover:text-appleText">3D Modelling</a>
+                <a href="#video-editing" class="mobile-link hover:text-appleText">Video Editing</a>
+                <a href="#graphic-design" class="mobile-link hover:text-appleText">Graphic Design</a>
+                <a href="#contact-me" class="mobile-link text-appleBlue hover:text-blue-400">Contact Me</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ============================================================
+             HERO SECTION — APPLE-STYLE SCROLL-SCRUBBED 3D SEQUENCE
+             Scroll through 280vh to scrub the 3D centerpiece / Blender frames.
+
+             BLENDER EXPORT TIP (for when you're ready to replace the fallback):
+             1. Resolution: 1280 x 720 (or 1920 x 1080) at 24/30 fps
+             2. Frame Range: 1 to 60 (keeps total download lightweight)
+             3. Format: WebP (quality 80-85) or PNG with pure #000000 black or transparent bg
+             4. Save into: assets/frames/frame_0001.webp ... frame_0060.webp
+             5. Set USE_IMAGE_SEQUENCE = true in the <script> at the bottom of this file
+             ============================================================ -->
+        <section id="hero-scroll" class="relative h-[280vh] bg-black">
+            <div class="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+                <!-- Full-bleed Canvas for Blender Frame Sequence OR Procedural 3D Fallback -->
+                <canvas id="hero-canvas" class="absolute inset-0 h-full w-full"></canvas>
+
+                <!-- Subtle radial vignette so typography stays razor sharp -->
+                <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,rgba(0,0,0,0.85)_100%)]"></div>
+
+                <!-- Hero Text Layer 1 (Fades out as you scroll) -->
+                <div id="hero-text-1" class="pointer-events-none relative z-10 mx-auto max-w-4xl px-6 text-center will-change-transform">
+                    <p class="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-appleBlue sm:text-sm">
+                        Software Engineering &amp; Creative
+                    </p>
+                    <h1 class="text-4xl font-bold tracking-tight text-appleText sm:text-6xl lg:text-7xl leading-[1.06]">
+                        Built with code.<br>
+                        <span class="bg-gradient-to-b from-white via-zinc-300 to-zinc-500 bg-clip-text text-transparent">Shaped in 3D.</span>
+                    </h1>
+                    <p class="mx-auto mt-5 max-w-xl text-base text-appleMuted sm:text-lg">
+                        Games, tools, renders, and visual systems designed to look clean and run effortlessly.
+                    </p>
+                </div>
+
+                <!-- Hero Text Layer 2 (Fades in mid-scroll) -->
+                <div id="hero-text-2" class="pointer-events-none absolute z-10 mx-auto max-w-3xl px-6 text-center opacity-0 will-change-transform">
+                    <h2 class="text-3xl font-bold tracking-tight text-appleText sm:text-5xl lg:text-6xl leading-[1.08]">
+                        Engineered to feel<br>
+                        <span class="text-appleBlue">effortless.</span>
+                    </h2>
+                    <p class="mx-auto mt-4 max-w-lg text-base text-appleMuted sm:text-lg">
+                        Scroll to explore selected projects across coding, 3D, video, and graphic design.
+                    </p>
+                </div>
+
+                <!-- Scroll Cue -->
+                <div id="scroll-cue" class="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs text-appleMuted transition-opacity duration-300">
+                    <span class="tracking-widest uppercase text-[10px]">Scroll to explore</span>
+                    <div class="h-8 w-[1px] bg-gradient-to-b from-appleMuted to-transparent"></div>
+                </div>
+            </div>
+        </section>
+
+<!-- ============================================================
+             ABOUT ME (#about)
+             ============================================================ -->
+        <section id="about" class="bg-black py-24 sm:py-32 scroll-mt-14">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="reveal grid gap-10 rounded-3xl border border-white/10 bg-surfaceCard p-8 sm:p-12 md:grid-cols-12 md:items-center">
+                    
+                    <!-- Left: Bio Copy -->
+                    <div class="md:col-span-7">
+                        <p class="text-sm font-semibold text-appleBlue">About Me</p>
+                        <h2 class="mt-2 text-3xl font-bold tracking-tight text-appleText sm:text-4xl">
+                            Hi, I&rsquo;m Sorrell. Nice to meet you!
+                        </h2>
+                        <p class="mt-4 text-base leading-relaxed text-appleMuted">
+                            I&rsquo;m a second-year Software Engineering student at Lancaster University with a lot of passion for creating. Whether I&rsquo;m currently coding a 2D fan game in Godot, i regularly create models in Blender, and I enjoy editing videos for my YouTube Channel.
+                        </p>
+                        <p class="mt-3 text-base leading-relaxed text-appleMuted">
+                            Right now I&rsquo;m focused on uni coursework, my indie game prototypes, and finishing up my upcoming short film, <em>AFTERMATH PART 2</em>.
+                        </p>
+
+                        <div class="mt-7 flex flex-wrap gap-3">
+                            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 rounded-full bg-appleBlue px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-500">
+                                Download CV <span aria-hidden="true">&darr;</span>
+                            </a>
+                            <a href="#contact-me"
+                               class="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/15 transition hover:bg-white/15">
+                                Get in Touch
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Quick Snapshot / Tools -->
+                    <div class="md:col-span-5">
+                        <div class="rounded-2xl border border-white/10 bg-black/40 p-6">
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Toolkit &amp; Focus</h3>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200 ring-1 ring-white/10">C# &amp; Godot</span>
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200 ring-1 ring-white/10">Adobe Photoshop</span>
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200 ring-1 ring-white/10">Davinci Resolve</span>
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200 ring-1 ring-white/10">Blender</span>
+                            </div>
+
+                            <div class="mt-6 border-t border-white/10 pt-5 text-sm text-appleMuted">
+                                <div class="flex justify-between py-1">
+                                    <span class="text-zinc-500">Based in</span>
+                                    <span class="text-zinc-200">United Kingdom</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-zinc-500">Studying</span>
+                                    <span class="text-zinc-200">BSc Hons Software Engineering</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-zinc-500">Currently</span>
+                                    <span class="text-zinc-200">Open to projects &amp; placements</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================
+             1. CODING (#coding) — Bento Grid
+             ============================================================ -->
+        <section id="coding" class="bg-surfaceDark py-24 sm:py-32 scroll-mt-14">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="reveal mb-14 max-w-2xl">
+                    <p class="text-sm font-semibold text-appleBlue">01 &bull; Coding</p>
+                    <h2 class="mt-2 text-4xl font-bold tracking-tight text-appleText sm:text-5xl">
+                        Software &amp; Game Dev.
+                    </h2>
+                    <p class="mt-4 text-lg text-appleMuted">
+                        I've built a few different kinds of systems over my studying between high school up to univeristy - ranging from low-level C and C++ scripts, networking and cybersecurity projects in Python, web apps, and games created in C# and Java.
+                    </p>
+                </div>
+
+                <!-- Bento Grid -->
+                <div class="grid gap-6 md:grid-cols-12">
+                    <!-- Featured Wide Card (Godot / C# Platformer) -->
+                    <article class="bento-card reveal md:col-span-12 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+
+                        <video controls preload="metadata" playsinline class="aspect-video w-full object-cover bg-black">
+                            <source src="assets/sonic-unleashed-2d-trailer.mp4" type="video/mp4">
+                        </video>
+                        <div class="flex flex-1 flex-col p-7 sm:p-8">
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 ring-1 ring-white/10">C#</span>
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 ring-1 ring-white/10">Godot</span>
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 ring-1 ring-white/10">2D Physics</span>
+                            </div>
+                            <h3 class="text-2xl font-semibold tracking-tight text-appleText">Sonic Unleashed 2D - Fan Game</h3>
+                            <p class="mt-2 flex-1 text-sm leading-relaxed text-appleMuted sm:text-base">
+                                This was my A-Level Computer Science coursework; a 2D fan remake of Sonic Unleashed. It was built using Monogame with the C# coding language.
+                            </p>
+                            <div class="mt-6">
+                                <!-- SWAP: Replace with your actual repository URL -->
+                                <a href="https://github.com/buckle33/SonicUnleashed2D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/20 transition-colors">
+                                    View on GitHub <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Bottom Half Card 2 -->
+                    <article class="bento-card reveal reveal-delay-2 md:col-span-12 flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard p-7 sm:p-8">
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 ring-1 ring-white/10">Open Source</span>
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 ring-1 ring-white/10">GitHub</span>
+                            </div>
+                            <h3 class="text-xl font-semibold tracking-tight text-appleText">All Repositories</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-appleMuted">
+                                Browse all the coding projects I have to offer.
+                            </p>
+                        </div>
+                        <div class="mt-6">
+                            <!-- SWAP: Replace with your actual GitHub profile URL -->
+                            <a href="https://github.com/buckle33" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-appleBlue hover:text-blue-400 transition-colors">
+                                Visit GitHub Profile <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             2. 3D MODELLING (#3d-modelling) — Gallery + Lightbox
+             ============================================================ -->
+        <section id="3d-modelling" class="bg-black py-24 sm:py-32 scroll-mt-14">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="reveal mb-14 max-w-2xl">
+                    <p class="text-sm font-semibold text-appleBlue">02 &bull; 3D Modelling</p>
+                    <h2 class="mt-2 text-4xl font-bold tracking-tight text-appleText sm:text-5xl">
+                        Rendered in Blender.
+                    </h2>
+                    <p class="mt-4 text-lg text-appleMuted">
+                        My most recent endeavour - focusing on lighting, topology and edge flow, materials, compositing and so on.
+                    </p>
+                </div>
+
+                <div class="grid gap-6 md:grid-cols-2">
+                    <!-- Feature Full-Width Render -->
+                    <article class="bento-card reveal md:col-span-2 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Hero Environment Render — Blender Cycles">
+                            <!-- SWAP: Replace src with assets/render-01.png -->
+                            <img src="assets/future-bedroom-3.png" alt="Blender Bedroom Render" class="aspect-[2/1] w-full object-cover transition-transform duration-700 hover:scale-[1.02]">
+                        </button>
+                        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+                            <div>
+                                <h3 class="text-lg font-semibold text-appleText">Blender Bedroom Render - 'Future Bedroom'</h3>
+                                <p class="text-xs text-appleMuted">Blender &bull; Cycles &bull; Lighting &amp; Composition</p>
+                            </div>
+                            <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-appleMuted ring-1 ring-white/10">Click to zoom</span>
+                        </div>
+                    </article>
+
+                    <!-- Render 2 -->
+                    <article class="bento-card reveal reveal-delay-1 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Hard Surface Study — Blender">
+                            <!-- SWAP: Replace src with assets/render-02.png -->
+                            <img src="assets/grief.png" alt="Hard Surface Blender Composition" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+                        </button>
+                        <div class="px-6 py-5">
+                            <h3 class="text-base font-semibold text-appleText">Hard Surface Blender Composition - 'Grief'</h3>
+                            <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; Materials &amp; Shaders</p>
+                        </div>
+                    </article>
+
+                    <!-- Render 3 -->
+                     <article class="bento-card reveal reveal-delay-2 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <div id="macbook-turntable"
+                            class="relative aspect-[4/3] w-full cursor-grab select-none overflow-hidden bg-black active:cursor-grabbing"
+                            title="Drag to rotate">
+                            <img id="turntable-img"
+                                src="assets/0001.png"
+                                alt="MacBook Pro 360° turntable"
+                                draggable="false"
+                                class="h-full w-full object-cover">
+                            <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-[11px] font-medium text-white/80 backdrop-blur-md ring-1 ring-white/15">
+                                Drag to rotate 360°
+                            </span>
+                        </div>
+                        <div class="px-6 py-5">
+                            <h3 class="text-base font-semibold text-appleText">MacBook Pro — 360° Turntable</h3>
+                            <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; Pre-baked 36-frame spin</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             3. VIDEO EDITING (#video-editing) — Looping Media Tiles
+             ============================================================ -->
+        <section id="video-editing" class="bg-surfaceDark py-24 sm:py-32 scroll-mt-14">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="reveal mb-14 max-w-2xl">
+                    <p class="text-sm font-semibold text-appleBlue">03 &bull; Video Editing</p>
+                    <h2 class="mt-2 text-4xl font-bold tracking-tight text-appleText sm:text-5xl">
+                        Motion &amp; Cuts.
+                    </h2>
+                    <p class="mt-4 text-lg text-appleMuted">
+                        I have been editing my own videos since I was 13 years old - originally learning using the Windows Video Editor, moving along to Olive Video Editor, and finally Davinci Resolve. 
+                    </p>
+                </div>
+
+                <div class="grid gap-6 md:grid-cols-2">
+                    <!-- Video Tile 1 -->
+                    <article class="bento-card reveal overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <!-- SWAP: Uncomment <video> below and remove the placeholder <div> when assets/edit-01.mp4 is ready -->
+                
+                        <video controls preload="metadata" playsinline class="aspect-video w-full object-cover bg-black">
+                            <source src="assets/kendrick-lamar-mirror.mp4" type="video/mp4">
+                        </video>
+        
+                        <div class="p-6 sm:p-7">
+                            <h3 class="text-lg font-semibold text-appleText">Music Video - 'Mirror - Kendrick Lamar'</h3>
+                            <p class="mt-1.5 text-sm text-appleMuted">My A-Level Media music video, created for Kendrick Lamar's Mirror</p>
+                        </div>
+                    </article>
+
+                    <!-- Video Tile 2 -->
+                    <article class="bento-card reveal reveal-delay-1 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <!-- SWAP: Uncomment <video> below and remove the placeholder <div> when assets/edit-02.mp4 is ready -->
+
+                        <video controls preload="metadata" playsinline class="aspect-video w-full object-cover bg-black">
+                            <source src="assets/everywhere-at-the-end-of-time.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="p-6 sm:p-7">
+                            <h3 class="text-lg font-semibold text-appleText">Short Film - 'everywhere at the end of time'</h3>
+                            <p class="mt-1.5 text-sm text-appleMuted">My A-Level Media Production short film.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4. GRAPHIC DESIGN (#graphic-design) — Lightbox Grid
+             ============================================================ -->
+        <section id="graphic-design" class="bg-black py-24 sm:py-32 scroll-mt-14">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="reveal mb-14 max-w-2xl">
+                    <p class="text-sm font-semibold text-appleBlue">04 &bull; Graphic Design</p>
+                    <h2 class="mt-2 text-4xl font-bold tracking-tight text-appleText sm:text-5xl">
+                        Type, Layout &amp; Brand.
+                    </h2>
+                    <p class="mt-4 text-lg text-appleMuted">
+                        Equally, I've been teaching myself composition and photo editing/graphic design since I was 13 - having then taken it as an A-level in college. I know Photoshop very well, and have also learnt GIMP and Affinity.
+                    </p>
+                </div>
+
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <!-- Design 1 -->
+                    <article class="bento-card reveal overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Poster Series — Typography &amp; Grid">
+                            <!-- SWAP: Replace src with assets/design-01.png -->
+                            <img src="assets/ss-poster.png" alt="Sunny Suburbs Promotion Poster" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+                        </button>
+                        <div class="p-5">
+                            <h3 class="text-base font-semibold text-appleText">Poster Series</h3>
+                            <p class="mt-0.5 text-xs text-appleMuted">Typography &amp; editorial layout</p>
+                        </div>
+                    </article>
+
+                    <!-- Design 2 -->
+                    <article class="bento-card reveal reveal-delay-1 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Brand Identity — Logo &amp; System">
+                            <!-- SWAP: Replace src with assets/design-02.png -->
+                            <img src="assets/liquid-glass-pfp.png" alt="Brand Identity" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+                        </button>
+                        <div class="p-5">
+                            <h3 class="text-base font-semibold text-appleText">Brand Identity</h3>
+                            <p class="mt-0.5 text-xs text-appleMuted">Logo marks, palettes &amp; assets</p>
+                        </div>
+                    </article>
+
+                    <!-- Design 3 -->
+                    <article class="bento-card reveal reveal-delay-2 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="UI &amp; Thumbnail Concept — Digital">
+                            <!-- SWAP: Replace src with assets/design-03.png -->
+                            <img src="assets/fort-thumbnail.png" alt="UI Concept" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+                        </button>
+                        <div class="p-5">
+                            <h3 class="text-base font-semibold text-appleText">UI &amp; Thumbnail Concept</h3>
+                            <p class="mt-0.5 text-xs text-appleMuted">Interface &amp; digital visuals</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             FEATURED PROJECT: AFTERMATH PART 2 (#aftermath)
+             ============================================================ -->
+        <section id="aftermath" class="bg-surfaceDark py-24 sm:py-32 scroll-mt-14">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="reveal mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                    <div class="max-w-2xl">
+                        <p class="text-sm font-semibold text-appleBlue">Featured &bull; Short Film</p>
+                        <h2 class="mt-2 text-4xl font-bold tracking-tight text-appleText sm:text-5xl">
+                            AFTERMATH PART 2
+                        </h2>
+                        <p class="mt-4 text-lg text-appleMuted">
+                            Early look at my upcoming short film - it will be created using Blender and UEFN to create a cinematic piece like no other I've created before! Expect regular updates.
+                        </p>
+                    </div>
+                    <span class="w-fit rounded-full bg-appleBlue/10 px-3.5 py-1.5 text-xs font-medium text-appleBlue ring-1 ring-appleBlue/30">
+                        In Production
+                    </span>
+                </div>
+
+                <div class="grid gap-6 md:grid-cols-2">
+                    <!-- Hero Still / Key Frame -->
+                    <article class="bento-card reveal md:col-span-2 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Aftermath Part 2 — Key Still">
+                            <img src="assets/am2-poster.png" alt="Aftermath Part 2 — Key Still" loading="lazy" class="aspect-[21/9] w-full object-cover transition-transform duration-700 hover:scale-[1.02]">
+                        </button>
+                        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+                            <div>
+                                <h3 class="text-lg font-semibold text-appleText">Teaser Poster</h3>
+                                <p class="text-xs text-appleMuted">Work in Progress &bull;</p>
+                            </div>
+                            <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-appleMuted ring-1 ring-white/10">Click to zoom</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================
+             5. CONTACT ME (#contact-me)
+             ============================================================ -->
+        <footer id="contact-me" class="border-t border-white/10 bg-surfaceDark py-24 sm:py-32 scroll-mt-14">
+            <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 reveal">
+                <p class="text-sm font-semibold text-appleBlue">05 &bull; Contact Me</p>
+                <h2 class="mt-3 text-4xl font-bold tracking-tight text-appleText sm:text-6xl">
+                    Let&rsquo;s build something.
+                </h2>
+                <p class="mx-auto mt-5 max-w-lg text-base text-appleMuted sm:text-lg">
+                    Open to software engineering placements, freelance setups, and creative collaborations.
+                </p>
+
+                <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+                    <!-- SWAP: Replace email, GitHub, and LinkedIn links -->
+                    <a href="mailto:SorrellBuckleyBusiness@outlook.com" class="rounded-full bg-appleBlue px-7 py-3 text-sm font-semibold text-white hover:bg-blue-400 transition-colors">
+                        Email Me
+                    </a>
+                    <a href="https://github.com/buckle33" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-appleText hover:bg-white/10 transition-colors">
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/sorrell-buckley-753362416/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-appleText hover:bg-white/10 transition-colors">
+                        LinkedIn
+                    </a>
+                    <a href="https://www.youtube.com/@Nubbs" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-appleText hover:bg-white/10 transition-colors">
+                        YouTube
+                    </a>
+                    <a href="https://www.instagram.com/nubbs.yt/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-appleText hover:bg-white/10 transition-colors">
+                        Instagram
+                    </a>
+                </div>
+
+                <div class="mt-20 border-t border-white/10 pt-8 flex flex-col items-center justify-between gap-4 text-xs text-appleMuted sm:flex-row">
+                    <p>&copy; <span id="year"></span> Sorrell Buckley. All rights reserved.</p>
+                    <p>Hosted on GitHub Pages &bull; Built cleanly with HTML, Tailwind &amp; JS</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ============================================================
+         LIGHTBOX MODAL (for 3D Renders & Graphic Design Pieces)
+         ============================================================ -->
+    <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/92 p-4 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Full resolution preview">
+        <button id="lightbox-close" aria-label="Close preview" class="absolute right-5 top-5 rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20 transition-colors">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <div class="max-h-[90vh] max-w-6xl text-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto rounded-2xl object-contain shadow-2xl mx-auto">
+            <p id="lightbox-caption" class="mt-4 text-sm text-appleMuted"></p>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         VANILLA JAVASCRIPT
+         1. Scroll-scrubbed Blender image sequence player + procedural 3D fallback
+         2. Apple-style hero text fade & top progress bar
+         3. IntersectionObserver reveal animations
+         4. Mobile menu & Lightbox modal
+         ============================================================ -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ---------- Mobile Menu ----------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ---------- Lightbox Modal ----------
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        function openLightbox(src, alt, title) {
+            lightboxImg.src = src;
+            lightboxImg.alt = alt || title || 'Preview';
+            lightboxCaption.textContent = title || alt || '';
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+        document.querySelectorAll('.lightbox-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const img = trigger.querySelector('img');
+                if (img) openLightbox(img.src, img.alt, trigger.dataset.title);
+            });
+        });
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+        });
+
+        // ---------- IntersectionObserver Reveal Animations ----------
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        (() => {
+        const container = document.getElementById('macbook-turntable');
+        const img = document.getElementById('turntable-img');
+        if (!container || !img) return;
+
+        const totalFrames = 36;
+        const framePath = (i) => `assets/${String(i).padStart(4, '0')}.png`;
+
+        // Preload all frames so dragging has zero flicker
+        for (let i = 1; i <= totalFrames; i++) {
+            const preload = new Image();
+            preload.src = framePath(i);
+        }
+
+        let currentFrame = 1;
+        let isDragging = false;
+        let startX = 0;
+        let startFrame = 1;
+        const pixelsPerFrame = 8; // Lower = faster spin, higher = slower/smoother
+
+        const updateFrame = (dx) => {
+            const delta = Math.round(dx / pixelsPerFrame);
+            let next = ((startFrame - 1 - delta) % totalFrames + totalFrames) % totalFrames + 1;
+            if (next !== currentFrame) {
+                currentFrame = next;
+                img.src = framePath(currentFrame);
+            }
+        };
+
+        container.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startFrame = currentFrame;
+            container.setPointerCapture(e.pointerId);
+        });
+
+        container.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            updateFrame(e.clientX - startX);
+        });
+
+        const stopDrag = () => { isDragging = false; };
+        container.addEventListener('pointerup', stopDrag);
+        container.addEventListener('pointercancel', stopDrag);
+        })();
+
+        // ============================================================
+        // HERO SCROLL-SCRUBBED 3D SEQUENCE PLAYER
+        // ============================================================
+        const USE_IMAGE_SEQUENCE = false; // SWAP: Set to true once your Blender frames are in assets/frames/
+        const FRAME_COUNT = 60;           // SWAP: Total number of exported frames
+        const FRAME_PATH = (index) => `assets/frames/frame_${String(index).padStart(4, '0')}.webp`; // SWAP: Match your filename & extension (.webp / .png)
+
+        const heroSection = document.getElementById('hero-scroll');
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        const heroText1 = document.getElementById('hero-text-1');
+        const heroText2 = document.getElementById('hero-text-2');
+        const scrollCue = document.getElementById('scroll-cue');
+        const scrollProgressBar = document.getElementById('scroll-progress');
+
+        let canvasWidth = 0;
+        let canvasHeight = 0;
+        let targetProgress = 0;
+        let smoothProgress = 0;
+
+        // Preload Blender frames if USE_IMAGE_SEQUENCE is enabled
+        const frames = [];
+        if (USE_IMAGE_SEQUENCE) {
+            for (let i = 1; i <= FRAME_COUNT; i++) {
+                const img = new Image();
+                img.src = FRAME_PATH(i);
+                frames.push(img);
+            }
+        }
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvasWidth = canvas.clientWidth;
+            canvasHeight = canvas.clientHeight;
+            canvas.width = canvasWidth * dpr;
+            canvas.height = canvasHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Procedural 3D Icosphere/Cube-like wireframe centerpiece (renders cleanly before Blender frames exist)
+        function createOctaTorusPoints() {
+            const pts = [];
+            const rings = 16;
+            const segs = 28;
+            const R = 1.45;
+            const r = 0.52;
+            for (let i = 0; i < rings; i++) {
+                const u = (i / rings) * Math.PI * 2;
+                for (let j = 0; j < segs; j++) {
+                    const v = (j / segs) * Math.PI * 2;
+                    pts.push({
+                        x: (R + r * Math.cos(v)) * Math.cos(u),
+                        y: (R + r * Math.cos(v)) * Math.sin(u),
+                        z: r * Math.sin(v),
+                        ring: i,
+                        seg: j
+                    });
+                }
+            }
+            return { pts, rings, segs };
+        }
+        const torus = createOctaTorusPoints();
+
+        function drawProcedural3D(progress) {
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            const cx = canvasWidth / 2;
+            const cy = canvasHeight / 2;
+            const baseScale = Math.min(canvasWidth, canvasHeight) * 0.22 * (1 + progress * 0.28);
+
+            // Subtle ambient glow behind the 3D form
+            const glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, baseScale * 2.4);
+            glow.addColorStop(0, `rgba(41, 151, 255, ${0.14 + progress * 0.08})`);
+            glow.addColorStop(0.5, 'rgba(255, 255, 255, 0.025)');
+            glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+            const rotY = progress * Math.PI * 2.2 + 0.4;
+            const rotX = 0.45 + Math.sin(progress * Math.PI) * 0.85;
+            const rotZ = progress * 0.6;
+
+            const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+            const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+            const cosZ = Math.cos(rotZ), sinZ = Math.sin(rotZ);
+
+            // Project 3D points to 2D
+            const projected = torus.pts.map(p => {
+                // Rotate Y
+                let x = p.x * cosY - p.z * sinY;
+                let z = p.x * sinY + p.z * cosY;
+                let y = p.y;
+                // Rotate X
+                let y2 = y * cosX - z * sinX;
+                let z2 = y * sinX + z * cosX;
+                // Rotate Z
+                let x3 = x * cosZ - y2 * sinZ;
+                let y3 = x * sinZ + y2 * cosZ;
+
+                const perspective = 4.2 / (4.2 + z2);
+                return {
+                    sx: cx + x3 * baseScale * perspective,
+                    sy: cy + y3 * baseScale * perspective,
+                    z: z2
+                };
+            });
+
+            // Draw subtle wireframe rings catching specular highlights
+            ctx.lineWidth = 1;
+            const { rings, segs } = torus;
+            for (let i = 0; i < rings; i++) {
+                for (let j = 0; j < segs; j++) {
+                    const idx = i * segs + j;
+                    const nextSeg = i * segs + ((j + 1) % segs);
+                    const nextRing = ((i + 1) % rings) * segs + j;
+
+                    const p1 = projected[idx];
+                    const depth = Math.max(0, Math.min(1, (1.8 - p1.z) / 3.4));
+                    const alpha = 0.08 + depth * 0.42;
+
+                    // Cool silver-to-blue specular shimmer
+                    ctx.strokeStyle = depth > 0.65
+                        ? `rgba(180, 220, 255, ${alpha})`
+                        : `rgba(134, 134, 139, ${alpha * 0.7})`;
+
+                    ctx.beginPath();
+                    ctx.moveTo(p1.sx, p1.sy);
+                    ctx.lineTo(projected[nextSeg].sx, projected[nextSeg].sy);
+                    ctx.moveTo(p1.sx, p1.sy);
+                    ctx.lineTo(projected[nextRing].sx, projected[nextRing].sy);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        function drawImageSequenceFrame(progress) {
+            const frameIndex = Math.min(FRAME_COUNT - 1, Math.max(0, Math.floor(progress * (FRAME_COUNT - 1))));
+            const img = frames[frameIndex];
+            if (!img || !img.complete || img.naturalWidth === 0) {
+                drawProcedural3D(progress);
+                return;
+            }
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+            // Cover/contain center math so Blender frames stay crisp on any aspect ratio
+            const scale = Math.min(canvasWidth / img.naturalWidth, canvasHeight / img.naturalHeight) * 1.05;
+            const w = img.naturalWidth * scale;
+            const h = img.naturalHeight * scale;
+            ctx.drawImage(img, (canvasWidth - w) / 2, (canvasHeight - h) / 2, w, h);
+        }
+
+        function updateScrollTargets() {
+            // Global top progress bar
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pageProgress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+            scrollProgressBar.style.width = `${pageProgress * 100}%`;
+
+            // Hero section scroll progress (0.0 to 1.0)
+            const rect = heroSection.getBoundingClientRect();
+            const scrollable = heroSection.offsetHeight - window.innerHeight;
+            targetProgress = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
+        }
+        window.addEventListener('scroll', updateScrollTargets, { passive: true });
+        updateScrollTargets();
+
+        function animateHero() {
+            // Smooth lerp for silky Apple-style scrub feel
+            smoothProgress += (targetProgress - smoothProgress) * 0.1;
+
+            if (USE_IMAGE_SEQUENCE) {
+                drawImageSequenceFrame(smoothProgress);
+            } else {
+                drawProcedural3D(smoothProgress);
+            }
+
+            // Crossfade hero typography based on scroll progress
+            const t1Opacity = Math.max(0, 1 - smoothProgress * 2.8);
+            heroText1.style.opacity = t1Opacity;
+            heroText1.style.transform = `translateY(${-smoothProgress * 80}px) scale(${1 + smoothProgress * 0.06})`;
+
+            const t2In = Math.max(0, Math.min(1, (smoothProgress - 0.35) * 3.2));
+            const t2Out = Math.max(0, Math.min(1, 1 - (smoothProgress - 0.78) * 4));
+            heroText2.style.opacity = t2In * t2Out;
+            heroText2.style.transform = `translateY(${(1 - t2In) * 30}px)`;
+
+            scrollCue.style.opacity = smoothProgress < 0.06 ? '1' : '0';
+
+            requestAnimationFrame(animateHero);
+        }
+        requestAnimationFrame(animateHero);
+    </script>
+</body>
+</html>
