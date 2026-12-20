@@ -73,6 +73,10 @@
                 transition: none;
             }
         }
+        /* Hide scrollbar on horizontal carousels */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     </style>
 </head>
 <body class="bg-black text-appleText font-sans antialiased selection:bg-appleBlue/30 selection:text-white overflow-x-hidden">
@@ -87,22 +91,20 @@
             <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-appleBlue via-sky-300 to-appleBlue transition-[width] duration-75"></div>
         </div>
 
-        <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            <a href="#" class="text-sm font-semibold tracking-tight text-appleText hover:text-white transition-colors">
-                Sorrell Buckley<span class="text-appleBlue">.</span>
+         <div class="flex w-full items-center justify-between px-6 py-4 lg:px-10">
+            <a href="#" class="text-sm font-semibold tracking-tight text-appleText">
+                Sorrell Buckley.
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden items-center gap-7 text-xs font-medium text-appleMuted md:flex">
-                <a href="#about" class="hover:text-white transition-colors">About</a>
+            <nav class="hidden items-center gap-6 text-sm text-appleMuted md:flex">
+                <a href="#about" class="hover:text-appleText transition-colors">About</a>
                 <a href="#coding" class="hover:text-appleText transition-colors">Coding</a>
                 <a href="#3d-modelling" class="hover:text-appleText transition-colors">3D Modelling</a>
                 <a href="#video-editing" class="hover:text-appleText transition-colors">Video Editing</a>
                 <a href="#graphic-design" class="hover:text-appleText transition-colors">Graphic Design</a>
-                <a href="#aftermath" class="hover:text-white transition-colors">AFTERMATH PART 2</a>
-                <a href="#contact-me" class="rounded-full bg-appleBlue px-3.5 py-1.5 text-white hover:bg-blue-400 transition-colors">
-                    Contact Me
-                </a>
+                <a href="#aftermath" class="hover:text-appleText transition-colors">AFTERMATH PART 2</a>
+                <a href="#contact" class="rounded-full bg-appleBlue px-4 py-1.5 font-medium text-white">Contact Me</a>
             </nav>
 
             <!-- Mobile Menu Toggle -->
@@ -192,7 +194,7 @@
                             Hi, I&rsquo;m Sorrell. Nice to meet you!
                         </h2>
                         <p class="mt-4 text-base leading-relaxed text-appleMuted">
-                            I&rsquo;m a second-year Software Engineering student at Lancaster University with a lot of passion for creating. Whether I&rsquo;m currently coding a 2D fan game in Godot, i regularly create models in Blender, and I enjoy editing videos for my YouTube Channel.
+                            I&rsquo;m a second-year Software Engineering student at Lancaster University with a lot of passion for creating. Whether I&rsquo;m currently coding a 2D fan game in Godot, I regularly create models in Blender, and I enjoy editing videos for my YouTube Channel.
                         </p>
                         <p class="mt-3 text-base leading-relaxed text-appleMuted">
                             Right now I&rsquo;m focused on uni coursework, my indie game prototypes, and finishing up my upcoming short film, <em>AFTERMATH PART 2</em>.
@@ -263,9 +265,14 @@
                     <!-- Featured Wide Card (Godot / C# Platformer) -->
                     <article class="bento-card reveal md:col-span-12 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
 
-                        <video controls preload="metadata" playsinline class="aspect-video w-full object-cover bg-black">
-                            <source src="assets/sonic-unleashed-2d-trailer.mp4" type="video/mp4">
-                        </video>
+                        <video
+                            src="assets/sonic-unleashed-2d-trailer.mp4"
+                            poster="assets/su2d-thumb.png"
+                            preload="metadata"
+                            controls
+                            class="w-full rounded-2xl"
+                        ></video>
+
                         <div class="flex flex-1 flex-col p-7 sm:p-8">
                             <div class="flex flex-wrap gap-2 mb-4">
                                 <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 ring-1 ring-white/10">C#</span>
@@ -308,71 +315,167 @@
             </div>
         </section>
 
+
         <!-- ============================================================
-             2. 3D MODELLING (#3d-modelling) — Gallery + Lightbox
+             2. 3D MODELLING
              ============================================================ -->
-        <section id="3d-modelling" class="bg-black py-24 sm:py-32 scroll-mt-14">
-            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                <div class="reveal mb-14 max-w-2xl">
-                    <p class="text-sm font-semibold text-appleBlue">02 &bull; 3D Modelling</p>
+        <section id="3d-modelling" class="bg-black pt-20 pb-24 sm:pt-28 sm:pb-32 scroll-mt-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-14 max-w-2xl">
+                <p class="text-sm font-semibold text-appleBlue">02 &bull; 3D Modelling</p>
                     <h2 class="mt-2 text-4xl font-bold tracking-tight text-appleText sm:text-5xl">
                         Rendered in Blender.
                     </h2>
-                    <p class="mt-4 text-lg text-appleMuted">
-                        My most recent endeavour - focusing on lighting, topology and edge flow, materials, compositing and so on.
-                    </p>
-                </div>
-
-                <div class="grid gap-6 md:grid-cols-2">
-                    <!-- Feature Full-Width Render -->
-                    <article class="bento-card reveal md:col-span-2 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
-                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Hero Environment Render — Blender Cycles">
-                            <!-- SWAP: Replace src with assets/render-01.png -->
-                            <img src="assets/future-bedroom-3.png" alt="Blender Bedroom Render" class="aspect-[2/1] w-full object-cover transition-transform duration-700 hover:scale-[1.02]">
-                        </button>
-                        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
-                            <div>
-                                <h3 class="text-lg font-semibold text-appleText">Blender Bedroom Render - 'Future Bedroom'</h3>
-                                <p class="text-xs text-appleMuted">Blender &bull; Cycles &bull; Lighting &amp; Composition</p>
-                            </div>
-                            <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-appleMuted ring-1 ring-white/10">Click to zoom</span>
-                        </div>
-                    </article>
-
-                    <!-- Render 2 -->
-                    <article class="bento-card reveal reveal-delay-1 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
-                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Hard Surface Study — Blender">
-                            <!-- SWAP: Replace src with assets/render-02.png -->
-                            <img src="assets/grief.png" alt="Hard Surface Blender Composition" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
-                        </button>
-                        <div class="px-6 py-5">
-                            <h3 class="text-base font-semibold text-appleText">Hard Surface Blender Composition - 'Grief'</h3>
-                            <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; Materials &amp; Shaders</p>
-                        </div>
-                    </article>
-
-                    <!-- Render 3 -->
-                     <article class="bento-card reveal reveal-delay-2 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
-                        <div id="macbook-turntable"
-                            class="relative aspect-[4/3] w-full cursor-grab select-none overflow-hidden bg-black active:cursor-grabbing"
-                            title="Drag to rotate">
-                            <img id="turntable-img"
-                                src="assets/0001.png"
-                                alt="MacBook Pro 360° turntable"
-                                draggable="false"
-                                class="h-full w-full object-cover">
-                            <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-[11px] font-medium text-white/80 backdrop-blur-md ring-1 ring-white/15">
-                                Drag to rotate 360°
-                            </span>
-                        </div>
-                        <div class="px-6 py-5">
-                            <h3 class="text-base font-semibold text-appleText">MacBook Pro — 360° Turntable</h3>
-                            <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; Pre-baked 36-frame spin</p>
-                        </div>
-                    </article>
-                </div>
+                <p class="mt-4 text-lg text-appleMuted">
+                    My most recent endeavour - focusing on lighting, topology and edge flow, materials, compositing and so on.
+                </p>
             </div>
-        </section>
+        </div>
+
+
+<!-- Horizontal Scroll Container -->
+<div class="loop-carousel no-scrollbar flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 scroll-smooth">
+
+    <!-- Render 1: Future Bedroom -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Hero Environment Render — Blender Cycles">
+            <img src="assets/future-bedroom-3.png" alt="Blender Bedroom Render" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]">
+        </button>
+        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+            <div>
+                <h3 class="text-lg font-semibold text-appleText">Blender Bedroom Render - 'Future Bedroom'</h3>
+                <p class="text-xs text-appleMuted">Blender &bull; Cycles &bull; Lighting &amp; Composition</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Render 2: Grief -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Hard Surface Study — Blender">
+            <img src="assets/grief.png" alt="Hard Surface Blender Composition" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+            <div>
+                <h3 class="text-base font-semibold text-appleText">Hard Surface Blender Composition - 'Grief'</h3>
+                <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; Materials &amp; Shaders</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Render 3: MacBook Pro 360° Turntable -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <div id="macbook-turntable"
+            class="relative aspect-[4/3] w-full cursor-grab select-none overflow-hidden bg-black active:cursor-grabbing"
+            title="Drag to rotate">
+            <img id="turntable-img"
+                src="assets/0001.png"
+                alt="MacBook Pro 360° turntable"
+                draggable="false"
+                loading="lazy"
+                class="h-full w-full object-cover">
+            <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-[11px] font-medium text-white/80 backdrop-blur-md ring-1 ring-white/15">
+                Drag to rotate 360°
+            </span>
+        </div>
+        <div class="px-6 py-5 sm:px-8">
+            <h3 class="text-base font-semibold text-appleText">MacBook Pro — 360° Turntable</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; Pre-baked 36-frame spin</p>
+        </div>
+    </article>
+
+    <!-- Render 4 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Render 04 — Coming Soon">
+            <img src="assets/pp-teaser.png" alt="Render 04" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+            <div>
+                <h3 class="text-base font-semibold text-appleText">Zero Point - Fortnite</h3>
+                <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; My take on the Zero Point from Fortnite: Battle Royale.</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Render 5 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Render 05 — Coming Soon">
+            <img src="assets/lotus.png" alt="Render 05" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+            <div>
+                <h3 class="text-base font-semibold text-appleText">Lotus</h3>
+                <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; A render created for my girlfriend.</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Render 6 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Render 06 — Coming Soon">
+            <img src="assets/wb.png" alt="Render 06" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+            <div>
+                <h3 class="text-base font-semibold text-appleText">Withered Bonnie - Five Nights at Freddy's 2</h3>
+                <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; A render created and focusing on compositing.</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Render 7 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Render 07 — Coming Soon">
+            <img src="assets/bedroom.png" alt="Render 07" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+            <div>
+                <h3 class="text-base font-semibold text-appleText">Bedroom</h3>
+                <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; My first scene render I made - complete with a mirror to see the parts you can&rsquo;t.</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Render 8 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Render 08 — Coming Soon">
+            <img src="assets/imac-g4.png" alt="Render 08" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+            <div>
+                <h3 class="text-base font-semibold text-appleText">iMac G4</h3>
+                <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; A product render of the iMac G4 - love this one personally.</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Render 9 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Render 09 — Coming Soon">
+            <img src="assets/ipad-pro.png" alt="Render 09" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+            <div>
+                <h3 class="text-base font-semibold text-appleText">iPad Pro M4</h3>
+                <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; A product render of the iPad Pro M4. Complete with a glowing screen.</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Render 10 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-center w-[88vw] sm:w-[70vw] md:w-[680px] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Render 10 — Coming Soon">
+            <img src="assets/airpods-max.png" alt="Render 10" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="flex items-center justify-between px-6 py-5 sm:px-8">
+            <div>
+                <h3 class="text-base font-semibold text-appleText">Airpods Max</h3>
+                <p class="mt-0.5 text-xs text-appleMuted">Blender &bull; A product render of the Airpods Max - the first organic shape I ever did.</p>
+            </div>
+        </div>
+    </article>
+
+
+</div>
 
         <!-- ============================================================
              3. VIDEO EDITING (#video-editing) — Looping Media Tiles
@@ -394,9 +497,14 @@
                     <article class="bento-card reveal overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
                         <!-- SWAP: Uncomment <video> below and remove the placeholder <div> when assets/edit-01.mp4 is ready -->
                 
-                        <video controls preload="metadata" playsinline class="aspect-video w-full object-cover bg-black">
-                            <source src="assets/kendrick-lamar-mirror.mp4" type="video/mp4">
-                        </video>
+                        <video
+                            src="assets/kendrick-lamar-mirror.mp4"
+                            poster="assets/mirror-thumb.png"
+                            preload="metadata"
+                            controls
+                            class="w-full rounded-2xl"
+                        ></video>
+
         
                         <div class="p-6 sm:p-7">
                             <h3 class="text-lg font-semibold text-appleText">Music Video - 'Mirror - Kendrick Lamar'</h3>
@@ -407,10 +515,14 @@
                     <!-- Video Tile 2 -->
                     <article class="bento-card reveal reveal-delay-1 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
                         <!-- SWAP: Uncomment <video> below and remove the placeholder <div> when assets/edit-02.mp4 is ready -->
-
-                        <video controls preload="metadata" playsinline class="aspect-video w-full object-cover bg-black">
-                            <source src="assets/everywhere-at-the-end-of-time.mp4" type="video/mp4">
-                        </video>
+               
+                        <video
+                            src="assets/everywhere-at-the-end-of-time.mp4"
+                            poster="assets/everywhere-thumb.png"
+                            preload="metadata"
+                            controls
+                            class="w-full rounded-2xl"
+                        ></video>
 
                         <div class="p-6 sm:p-7">
                             <h3 class="text-lg font-semibold text-appleText">Short Film - 'everywhere at the end of time'</h3>
@@ -436,40 +548,116 @@
                     </p>
                 </div>
 
-                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    <!-- Design 1 -->
-                    <article class="bento-card reveal overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
-                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Poster Series — Typography &amp; Grid">
-                            <!-- SWAP: Replace src with assets/design-01.png -->
-                            <img src="assets/ss-poster.png" alt="Sunny Suburbs Promotion Poster" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
-                        </button>
-                        <div class="p-5">
-                            <h3 class="text-base font-semibold text-appleText">Poster Series</h3>
-                            <p class="mt-0.5 text-xs text-appleMuted">Typography &amp; editorial layout</p>
-                        </div>
-                    </article>
+<!-- Horizontal Scroll Container (same ~3-up card size) -->
+<div class="loop-carousel no-scrollbar flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 scroll-smooth">
 
-                    <!-- Design 2 -->
-                    <article class="bento-card reveal reveal-delay-1 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
-                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Brand Identity — Logo &amp; System">
-                            <!-- SWAP: Replace src with assets/design-02.png -->
-                            <img src="assets/liquid-glass-pfp.png" alt="Brand Identity" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
-                        </button>
-                        <div class="p-5">
-                            <h3 class="text-base font-semibold text-appleText">Brand Identity</h3>
-                            <p class="mt-0.5 text-xs text-appleMuted">Logo marks, palettes &amp; assets</p>
-                        </div>
-                    </article>
+    <!-- Design 1 -->
+    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Poster Series — Typography &amp; Grid">
+            <img src="assets/ss-poster.png" alt="Sunny Suburbs Promotion Poster" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="p-5">
+            <h3 class="text-base font-semibold text-appleText">Poster Series</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Typography &amp; editorial layout</p>
+        </div>
+    </article>
 
-                    <!-- Design 3 -->
-                    <article class="bento-card reveal reveal-delay-2 overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
-                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="UI &amp; Thumbnail Concept — Digital">
-                            <!-- SWAP: Replace src with assets/design-03.png -->
-                            <img src="assets/fort-thumbnail.png" alt="UI Concept" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+    <!-- Design 2 -->
+    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Brand Identity — Logo &amp; System">
+            <img src="assets/liquid-glass-pfp.png" alt="Brand Identity" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="p-5">
+            <h3 class="text-base font-semibold text-appleText">Brand Identity</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Logo marks, palettes &amp; assets</p>
+        </div>
+    </article>
+
+    <!-- Design 3 -->
+    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="UI &amp; Thumbnail Concept — Digital">
+            <img src="assets/fort-thumbnail.png" alt="UI Concept" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="p-5">
+            <h3 class="text-base font-semibold text-appleText">UI &amp; Fortnite OG Livestream thumbnail</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Interface &amp; A thumbnail made in 2023 for Fortnite OG's return.</p>
+        </div>
+    </article>
+
+    <!-- Design 4 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Design 04 — Coming Soon">
+            <img src="assets/sf-thumb.png" alt="Design 04" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="p-5">
+            <h3 class="text-base font-semibold text-appleText">Sonic Frontiers YouTube Thumbnail</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Photoshop &bull; A thumbnail for an upcoming Nubbs YouTube video - why I love Sonic Froniters.</p>
+        </div>
+    </article>
+
+    <!-- Design 5 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Design 05 — Coming Soon">
+            <img src="assets/sb-movie-poster.jpg" alt="Design 05" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="p-5">
+            <h3 class="text-base font-semibold text-appleText">Saul Bass inspired Sonic Movie 2 posters</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Photoshop &bull; A Saul Bass inspired poster for Sonic 2 - released in 2022.</p>
+        </div>
+    </article>
+
+    <!-- Design 6 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Design 06 — Coming Soon">
+            <img src="assets/starfield.png" alt="Design 06" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="p-5">
+            <h3 class="text-base font-semibold text-appleText">Graphics mockups - 'Starfield'</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Photoshop &bull; A set of concepts I created for my A-Level Graphics course. Taking real images and manipulating them to look cosmic and alien.</p>
+        </div>
+    </article>
+
+    <!-- Design 7 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Design 07 — Coming Soon">
+            <img src="assets/atoh.png" alt="Design 07" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="p-5">
+            <h3 class="text-base font-semibold text-appleText">A Taste Of Honey book cover</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Photoshop &bull; A book cover for A Taste of Honey by Shelagh Delaney - created for my A-Level Graphics course.</p>
+        </div>
+    </article>
+
+    <!-- Design 8 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Design 08 — Coming Soon">
+            <img src="assets/logo.png" alt="Design 08" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="p-5">
+            <h3 class="text-base font-semibold text-appleText">YouTube Channel Icon</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Photoshop &bull; An icon i designed in 2023 for my YouTube channel - still in use today believe it or not!</p>
+        </div>
+    </article>
+
+    <!-- Design 9 (Placeholder) -->
+    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Design 09 — Coming Soon">
+            <img src="assets/2023-recap.png" alt="Design 09" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
+        </button>
+        <div class="p-5">
+            <h3 class="text-base font-semibold text-appleText">2023 Compilation thumbnail</h3>
+            <p class="mt-0.5 text-xs text-appleMuted">Photoshop &bull; A 2023 recap video thumbnail - compiles many of the thumbnails made in 2023 into one image.</p>
+        </div>
+    </article>
+
+                    <!-- Design 10 (Placeholder) -->
+                    <article class="bento-card shrink-0 snap-start w-[80vw] sm:w-[46%] lg:w-[calc((100%-3rem)/3)] overflow-hidden rounded-3xl border border-white/10 bg-surfaceCard">
+                        <button type="button" class="lightbox-trigger block w-full overflow-hidden bg-black text-left focus:outline-none focus:ring-2 focus:ring-appleBlue" data-title="Design 10 — Coming Soon">
+                            <img src="assets/avatar.png" alt="Design 10" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]">
                         </button>
                         <div class="p-5">
-                            <h3 class="text-base font-semibold text-appleText">UI &amp; Thumbnail Concept</h3>
-                            <p class="mt-0.5 text-xs text-appleMuted">Interface &amp; digital visuals</p>
+                            <h3 class="text-base font-semibold text-appleText">Nubbs Avatar</h3>
+                            <p class="mt-0.5 text-xs text-appleMuted">Photoshop &bull; A digital render of my avatar for the Nubbs channel. Doesn't see heavy use anymore, but is still a nice piece.</p>
                         </div>
                     </article>
                 </div>
@@ -507,7 +695,6 @@
                                 <h3 class="text-lg font-semibold text-appleText">Teaser Poster</h3>
                                 <p class="text-xs text-appleMuted">Work in Progress &bull;</p>
                             </div>
-                            <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-appleMuted ring-1 ring-white/10">Click to zoom</span>
                         </div>
                     </article>
                 </div>
@@ -867,6 +1054,50 @@
             requestAnimationFrame(animateHero);
         }
         requestAnimationFrame(animateHero);
+
+        document.querySelectorAll('.loop-carousel').forEach((track) => {
+        const originals = Array.from(track.children);
+        if (originals.length < 2) return;
+
+        // Clone once for seamless forward/backward wrapping
+        originals.forEach((el) => {
+            const clone = el.cloneNode(true);
+            clone.dataset.clone = 'true';
+            // Avoid duplicate IDs (e.g. if a turntable sits inside a carousel)
+            clone.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+            clone.removeAttribute('id');
+            track.appendChild(clone);
+        });
+
+        let halfWidth = 0;
+        const measure = () => {
+        const firstClone = track.querySelector('[data-clone="true"]');
+        halfWidth = firstClone ? firstClone.offsetLeft - track.offsetLeft : track.scrollWidth / 2;
+        };
+        measure();
+        window.addEventListener('resize', measure);
+
+    let adjusting = false;
+    track.addEventListener('scroll', () => {
+        if (adjusting || !halfWidth) return;
+
+            if (track.scrollLeft >= halfWidth) {
+                adjusting = true;
+                const prevBehavior = track.style.scrollBehavior;
+                track.style.scrollBehavior = 'auto';
+                track.scrollLeft -= halfWidth;
+                track.style.scrollBehavior = prevBehavior;
+                requestAnimationFrame(() => { adjusting = false; });
+            } else if (track.scrollLeft <= 0) {
+                adjusting = true;
+                const prevBehavior = track.style.scrollBehavior;
+                track.style.scrollBehavior = 'auto';
+                track.scrollLeft += halfWidth;
+                track.style.scrollBehavior = prevBehavior;
+                requestAnimationFrame(() => { adjusting = false; });
+            }
+            }, { passive: true });
+        });
     </script>
 </body>
 </html>
