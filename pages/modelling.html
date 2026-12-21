@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Modelling &mdash; Sorrell Buckley</title>
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & shared config/styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../tailwind-config.js"></script>
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Google model-viewer for interactive 3D model -->
+    <script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+</head>
+
+<body class="bg-black text-appleText font-sans antialiased selection:bg-appleBlue/30">
+
+    <!-- Header -->
+    <header class="glass-nav fixed top-0 left-0 right-0 z-50 border-b border-white/10">
+        <div class="flex w-full items-center justify-between px-6 py-4 lg:px-10">
+            <a href="../index.html" class="text-sm font-semibold tracking-tight text-appleText">
+                Sorrell Buckley.
+            </a>
+            <a href="../index.html#3d-modelling"
+                class="inline-flex items-center gap-2 text-sm text-appleMuted hover:text-appleText transition-colors">
+                &larr; Back to Portfolio
+            </a>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-6 pt-32 pb-24">
+        <!-- Hero Intro -->
+        <section class="mb-16 max-w-3xl">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-appleBlue">
+                02 &middot; Deep Dive
+            </p>
+            <h1 class="mb-6 text-4xl font-bold tracking-tight sm:text-5xl">
+                3D Modelling &amp; Rendering
+            </h1>
+            <p class="mb-8 text-lg leading-relaxed text-appleMuted">
+                From early experiments learning topology and shaders to full Cycles environments and hard-surface
+                studies—here's my 3D progression, my favourite renders, and an interactive model you can inspect
+                yourself.
+            </p>
+
+            <!-- Skills / Software Pills -->
+            <div class="space-y-5">
+                <div>
+                    <p class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-appleMuted">Skills &amp;
+                        Techniques</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">Hard-Surface
+                            Modelling</span>
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">Environment
+                            Design</span>
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">Topology
+                            &amp; Edge Flow</span>
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">Lighting
+                            &amp; Composition</span>
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">Materials
+                            &amp; Shaders</span>
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">Compositing</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-appleMuted">Software &amp;
+                        Engines</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">Blender</span>
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">Cycles</span>
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">EEVEE</span>
+                        <span
+                            class="rounded-full border border-white/10 bg-surfaceCard px-3.5 py-1.5 text-xs font-medium text-appleText">Photoshop</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progression Timeline (with Renders + Write-ups) -->
+        <section class="mb-24">
+            <h2 class="mb-8 text-2xl font-semibold tracking-tight">My Progression</h2>
+            <div class="relative space-y-10 border-l border-white/10 pl-6 sm:pl-8">
+
+                <!-- Progression Timeline (4 Eras + Renders) -->
+                <section class="mb-24">
+                    <h2 class="mb-8 text-2xl font-semibold tracking-tight">My Progression</h2>
+                    <div class="relative space-y-14 border-l border-white/10 pl-6 sm:pl-8">
+
+                        <!-- Stage 1: Early Start -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-appleBlue ring-4 ring-black"></span>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-appleBlue">Stage 01</p>
+                            <h3 class="mt-1 text-xl font-semibold">Early Start</h3>
+                            <p class="mt-1 mb-6 text-sm text-appleMuted">Getting comfortable with Blender's interface,
+                                basic modelling, and simple materials.</p>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/macbook-air-1.png" alt="Original MacBook model" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">Original MacBook Model</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">This model was the first
+                                            model I ever made.
+                                            This render is also the first one I ever made. I made it on my real MacBook
+                                            and I was over the moon with
+                                            how it turned out at this point.
+                                        </p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/iphone-1.png" alt="iPhone model" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">iPhone Model</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">This was the second
+                                            model - an iPhone
+                                            based loosely on the generic 'Pro' model iPhone. I tried playing with angles
+                                            and lighting here.
+                                        </p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/lava-lamp-1.png" alt="Lava lamp render" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">Lava Lamp</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">This was created to give
+                                            a more organic
+                                            shape a go - it looks pretty decent even now, but I went back eventually and
+                                            remade this.
+                                        </p>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <!-- Stage 2: Getting Better -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-appleBlue ring-4 ring-black"></span>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-appleBlue">Stage 02</p>
+                            <h3 class="mt-1 text-xl font-semibold">Getting Better</h3>
+                            <p class="mt-1 mb-6 text-sm text-appleMuted">Cleaner topology, sharper hard-surface detail,
+                                and more believable shaders and lighting.</p>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/macbook-air-2.png" alt="Improved MacBook model" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">MacBook (Revisited)</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">This was made a little
+                                            bit after the original.
+                                            I'd made some decent progress by this point, and wanted to give it another
+                                            go. It turned out a bit better,
+                                            but more was yet to come.
+                                        </p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/mac-mini-1.png" alt="Mac mini model" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">Mac mini</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">This was the first
+                                            render where I really thought 'wow' -
+                                            I still really like this render and this model, the first official-looking
+                                            one I'd made by this point!
+                                        </p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/airpods-max.png" alt="AirPods Max model" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">AirPods Max</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">My first go at a
+                                            non-organic shape - another one
+                                            on my list to try and remake for sure!!
+                                        </p>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <!-- Stage 3: Starting with Sets -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-appleBlue ring-4 ring-black"></span>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-appleBlue">Stage 03</p>
+                            <h3 class="mt-1 text-xl font-semibold">Starting with Sets</h3>
+                            <p class="mt-1 mb-6 text-sm text-appleMuted">Moving beyond isolated props into full
+                                compositions, staging, and themed scenes.</p>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/ecosystem-1.png" alt="Ecosystem render" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">Ecosystem</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">A collection of every
+                                            Apple product I'd made by this point.
+                                            It was mainly a stepping stone to a real set!</p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/sonic-shoes-1.png" alt="Sonic shoes render" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">Sonic Shoes</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">Mainly tried to focus on
+                                            textures here - the leather
+                                            strap and shoe with the fabric socks - this was my first introduction into
+                                            real texture work and UV editing.
+                                        </p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/lifes-a-beach.png" alt="Life's a Beach render" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">Life's a Beach</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">My first play with
+                                            HDRIs, as well as procedural textures made
+                                            in the Shading tab of Blender. Super proud of how this one came out.</p>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <!-- Stage 4: Better Sets -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-appleBlue ring-4 ring-black"></span>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-appleBlue">Stage 04</p>
+                            <h3 class="mt-1 text-xl font-semibold">Better Sets</h3>
+                            <p class="mt-1 mb-6 text-sm text-appleMuted">Full environments with intentional lighting,
+                                mood, and stronger compositing.</p>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2">
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/study-room-1.png" alt="Study Room render" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">Study Room</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">This one is by far one
+                                            of my favourites I've done - it feels cozy, well put together,
+                                            and looks like a real place you could go and sit in. Given the new models
+                                            i'd made for this set, as well as the lighting and texture work,
+                                            this was one of the first renders I was truly proud of.
+                                        </p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/god-2.png" alt="God render" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">God</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">I made this model after
+                                            struggling a lot with my idea of God - after suffering a loss.
+                                            I was scared of God, and wanted to channel that into my work here. I love
+                                            the way the lighting and outdoor setting sell that doomed feel.
+                                        </p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/mystic-ruins-1.png" alt="Mystic Ruins render" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">Mystic Ruins</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">I made this one as it
+                                            was inspired by Sonic Adventure 1. The Mystic
+                                            Ruins are one of my favourite locations from that game, and I wanted to give
+                                            it a glow up in high fidelity!
+                                        </p>
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                                    <img src="../assets/old-office.png" alt="Old Office render" loading="lazy"
+                                        class="aspect-[4/3] w-full object-cover bg-black">
+                                    <figcaption class="p-4">
+                                        <h4 class="text-sm font-semibold text-appleText">Old Office</h4>
+                                        <p class="mt-1 text-xs leading-relaxed text-appleMuted">This was an attempt at
+                                            compositing and using fog
+                                            volumes to sell realistic lighting. I chose a 1950s abandoned office just as
+                                            something a little different, but
+                                            I love the way this one turned out!
+                                        </p>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- Duplicate this timeline item block for as many renders as you want -->
+            </div>
+        </section>
+
+        <!-- My Favourites (3x3 Grid of 9) -->
+        <section class="mb-24">
+            <h2 class="mb-2 text-2xl font-semibold tracking-tight">My Favourites</h2>
+            <p class="mb-8 text-sm text-appleMuted">Nine pieces I'm happiest with so far.</p>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Favourite 1 -->
+                <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                    <div class="overflow-hidden bg-black">
+                        <img src="../assets/future-bedroom-3.png" alt="Favourite render 1" loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <figcaption class="px-4 py-3">
+                        <p class="text-sm font-medium text-appleText">Future Bedroom</p>
+                        <p class="text-xs text-appleMuted">Cycles &middot; Environment</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Favourite 2 -->
+                <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                    <div class="overflow-hidden bg-black">
+                        <img src="../assets/grief.png" alt="Favourite render 2" loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <figcaption class="px-4 py-3">
+                        <p class="text-sm font-medium text-appleText">Grief</p>
+                        <p class="text-xs text-appleMuted">Cycles &middot; Hard Surface and Compositing</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Favourite 3 -->
+                <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                    <div class="overflow-hidden bg-black">
+                        <img src="../assets/ipad-pro-2.png" alt="Favourite render 2" loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <figcaption class="px-4 py-3">
+                        <p class="text-sm font-medium text-appleText">iPad Pro M4</p>
+                        <p class="text-xs text-appleMuted">Cycles &middot; Hard Surface</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Favourite 4 -->
+                <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                    <div class="overflow-hidden bg-black">
+                        <img src="../assets/houseplant-1.png" alt="Favourite render 2" loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <figcaption class="px-4 py-3">
+                        <p class="text-sm font-medium text-appleText">Houseplant</p>
+                        <p class="text-xs text-appleMuted">Cycles &middot; Edge Flow and Organic Shapes</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Favourite 5 -->
+                <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                    <div class="overflow-hidden bg-black">
+                        <img src="../assets/lava-lamp-2.png" alt="Favourite render 2" loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <figcaption class="px-4 py-3">
+                        <p class="text-sm font-medium text-appleText">Lava Lamp Revised</p>
+                        <p class="text-xs text-appleMuted">Cycles &middot; Lighting and Refraction</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Favourite 6 -->
+                <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                    <div class="overflow-hidden bg-black">
+                        <img src="../assets/liquid-glass-nubbs.png" alt="Favourite render 2" loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <figcaption class="px-4 py-3">
+                        <p class="text-sm font-medium text-appleText">Liquid Glass Nubbs Logo</p>
+                        <p class="text-xs text-appleMuted">Cycles &middot; Glass Textures and Lighting</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Favourite 7 -->
+                <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                    <div class="overflow-hidden bg-black">
+                        <img src="../assets/iphone-duo.png" alt="Favourite render 2" loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <figcaption class="px-4 py-3">
+                        <p class="text-sm font-medium text-appleText">iPhone Duo</p>
+                        <p class="text-xs text-appleMuted">Cycles &middot; UV Editing and Topology</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Favourite 8 -->
+                <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                    <div class="overflow-hidden bg-black">
+                        <img src="../assets/iphone-17-pro-max.png" alt="Favourite render 2" loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <figcaption class="px-4 py-3">
+                        <p class="text-sm font-medium text-appleText">iPhone 17 Pro Max</p>
+                        <p class="text-xs text-appleMuted">Cycles &middot; Hard Surface</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Favourite 9 -->
+                <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                    <div class="overflow-hidden bg-black">
+                        <img src="../assets/henry.png" alt="Favourite render 2" loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <figcaption class="px-4 py-3">
+                        <p class="text-sm font-medium text-appleText">Henry Hoover≠</p>
+                        <p class="text-xs text-appleMuted">Cycles &middot; Hard Surface and HDRIs</p>
+                    </figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <!-- Model of the Week (Interactive 3D Viewer) -->
+        <section>
+            <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-appleBlue">Interactive Showcase
+                    </p>
+                    <h2 class="text-2xl font-semibold tracking-tight">Model of the Week</h2>
+                </div>
+                <p class="text-xs text-appleMuted">Drag to orbit &middot; Scroll to zoom</p>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-white/10 bg-surfaceCard">
+                <model-viewer src="../assets/model-of-the-week.glb" alt="Interactive 3D Blender model" auto-rotate
+                    camera-controls shadow-intensity="1" exposure="1" class="h-[480px] w-full bg-black/40 sm:h-[560px]">
+                </model-viewer>
+                <div class="border-t border-white/10 p-6">
+                    <h3 class="text-lg font-semibold">MacBook Pro M5 - 14"</h3>
+                    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-appleMuted">
+                        A real-world accurate MacBook Pro 14" - complete with a working hinge, proper colours/textures,
+                        and a screen material to add
+                        whatever you want on the display.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+</body>
+
+</html>
